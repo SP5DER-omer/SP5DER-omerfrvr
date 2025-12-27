@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SP5DER – Hoodie</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background:#f7f7f7; color:#111; }
+    .container { max-width: 1000px; margin: auto; padding: 24px; }
+    header { display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-size: 28px; font-weight: bold; letter-spacing: 2px; }
+    .product { display:grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; }
+    img { width:100%; border-radius:12px; background:#ddd; }
+    .price { font-size: 22px; margin: 12px 0; }
+    .colors button, .sizes button { margin: 6px 6px 0 0; padding: 10px 14px; border-radius: 20px; border:1px solid #ccc; cursor:pointer; background:white; }
+    .colors button.active, .sizes button.active { border:2px solid #000; }
+    .buy { margin-top: 20px; padding: 14px 20px; font-size: 16px; border:none; border-radius: 10px; background:#000; color:#fff; cursor:pointer; }
+    footer { margin-top: 80px; text-align:center; font-size: 14px; color:#666; }
+    @media(max-width:800px){ .product{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">SP5DER</div>
+    </header>
+
+    <section class="product">
+      <div>
+        <img id="productImage" src="https://via.placeholder.com/600x600?text=Black" alt="SP5DER Hoodie" />
+      </div>
+      <div>
+        <h1>SP5DER Hoodie</h1>
+        <p>Premium streetwear hoodie in all SP5DER colors. Select your color and size to grab yours today!</p>
+        <div class="price">$80</div>
+
+        <div class="colors">
+          <strong>Color:</strong><br />
+          <button class="active" onclick="setColor('Black', this)">Black</button>
+          <button onclick="setColor('Red', this)">Red</button>
+          <button onclick="setColor('Blue', this)">Blue</button>
+          <button onclick="setColor('Green', this)">Green</button>
+          <button onclick="setColor('Yellow', this)">Yellow</button>
+          <button onclick="setColor('White', this)">White</button>
+        </div>
+
+        <div class="sizes">
+          <strong>Size:</strong><br />
+          <button class="active" onclick="setSize('S', this)">S</button>
+          <button onclick="setSize('M', this)">M</button>
+          <button onclick="setSize('L', this)">L</button>
+          <button onclick="setSize('XL', this)">XL</button>
+        </div>
+
+        <button class="buy" onclick="buyNow()">Buy Now</button>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 SP5DER. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    let selectedColor = 'Black';
+    let selectedSize = 'S';
+
+    function setColor(color, el){
+      selectedColor = color;
+      document.getElementById('productImage').src = `https://via.placeholder.com/600x600?text=${color}`;
+      document.querySelectorAll('.colors button').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function setSize(size, el){
+      selectedSize = size;
+      document.querySelectorAll('.sizes button').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function buyNow(){
+      // Replace with your PayPal or Payhip link
+      const baseLink = 'https://paypal.me/yourlink';
+      // Optional: pass selected color & size in link or handle in checkout
+      window.location.href = baseLink + `?item=SP5DER Hoodie&color=${selectedColor}&size=${selectedSize}`;
+    }
+  </script>
+</body>
+</html>
